@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محصولات اپل | ماهان اپل استور</title>
+  <meta name="description" content="کاتالوگ جامع محصولات اصل اپل در ماهان اپل استور: آیفون ۱۶ پرو مکس ZAA، مک‌بوک M3 و M4، آی‌پد پرو، اپل واچ اولترا ۲ و لوازم جانبی اورجینال." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="products" class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+  <div id="site-header"></div>
+
+  <main class="w-full pt-16 bg-surface">
+    <!-- Top Catalog Hero Banner -->
+    <section class="max-w-7xl mx-auto px-6 lg:px-12 pt-8 pb-4">
+      <div class="rounded-3xl bg-surface-container-lowest p-6 sm:p-10 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <nav class="flex items-center gap-2 text-label-sm text-outline mb-2">
+            <a href="index.html" class="hover:text-primary">صفحه اصلی</a>
+            <span>/</span>
+            <span class="text-on-surface font-bold">کاتالوگ محصولات اپل</span>
+          </nav>
+          <h1 class="font-headline-lg text-headline-lg font-bold text-on-surface">فروشگاه تخصصی محصولات اپل</h1>
+          <p class="font-body-md text-on-surface-variant mt-1">تمامی دستگاه‌ها پک اصلی اپل، نات‌اکتیو و دارای کد رجیستری رسمی همتا هستند.</p>
+        </div>
+        <div class="w-full md:w-80">
+          <div class="flex items-center gap-2 rounded-2xl bg-surface-container-low px-4 py-3 border border-outline-variant/20 focus-within:border-primary">
+            <span class="material-symbols-outlined text-outline text-[20px]">search</span>
+            <input id="catalog-search-input" type="text" placeholder="جستجو در محصولات..." class="w-full bg-transparent text-body-md text-on-surface focus:outline-none" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Catalog Layout -->
+    <section class="max-w-7xl mx-auto px-6 lg:px-12 py-6 flex flex-col lg:flex-row items-start gap-space-xl">
+      <!-- Right Filter Sidebar -->
+      <aside class="w-full lg:w-[290px] shrink-0 lg:sticky lg:top-24">
+        <div class="rounded-2xl bg-surface-container-lowest p-space-lg shadow-sm flex flex-col gap-space-lg">
+          <div class="flex items-center justify-between border-b border-outline-variant/15 pb-3">
+            <span class="font-headline-sm font-bold text-on-surface flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+              <span>فیلترهای پیشرفته</span>
+            </span>
+            <span id="catalog-result-count" class="font-label-sm font-bold text-primary">۱۲ محصول</span>
+          </div>
+
+          <!-- Category Filter -->
+          <div class="flex flex-col gap-space-sm">
+            <span class="font-label-md text-label-md text-on-surface font-bold">دسته‌بندی محصولات</span>
+            <div class="flex flex-col gap-1 font-body-sm text-body-sm">
+              <label class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low cursor-pointer">
+                <span class="flex items-center gap-2"><input data-filter-cat="iphone" class="w-4 h-4 rounded accent-primary-container" type="checkbox" /><span>آیفون (iPhone)</span></span>
+                <span class="text-outline text-label-sm">۱۸</span>
+              </label>
+              <label class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low cursor-pointer">
+                <span class="flex items-center gap-2"><input data-filter-cat="macbook" class="w-4 h-4 rounded accent-primary-container" type="checkbox" /><span>مک‌بوک (M3 / M4)</span></span>
+                <span class="text-outline text-label-sm">۱۲</span>
+              </label>
+              <label class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low cursor-pointer">
+                <span class="flex items-center gap-2"><input data-filter-cat="ipad" class="w-4 h-4 rounded accent-primary-container" type="checkbox" /><span>آی‌پد پرو و ایر</span></span>
+                <span class="text-outline text-label-sm">۶</span>
+              </label>
+              <label class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low cursor-pointer">
+                <span class="flex items-center gap-2"><input data-filter-cat="watch" class="w-4 h-4 rounded accent-primary-container" type="checkbox" /><span>اپل واچ (Ultra 2 / S10)</span></span>
+                <span class="text-outline text-label-sm">۵</span>
+              </label>
+              <label class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low cursor-pointer">
+                <span class="flex items-center gap-2"><input data-filter-cat="audio" class="w-4 h-4 rounded accent-primary-container" type="checkbox" /><span>ایرپادز و هدفون</span></span>
+                <span class="text-outline text-label-sm">۴</span>
+              </label>
+              <label class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low cursor-pointer">
+                <span class="flex items-center gap-2"><input data-filter-cat="accessories" class="w-4 h-4 rounded accent-primary-container" type="checkbox" /><span>شارژر، قاب و اکسسوری</span></span>
+                <span class="text-outline text-label-sm">۳</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Price Range Slider -->
+          <div class="flex flex-col gap-space-sm pt-space-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label-md font-bold text-on-surface">محدوده قیمت</span>
+              <span id="filter-price-label" class="font-label-sm text-primary font-bold">تا ۱۸۰ میلیون تومان</span>
+            </div>
+            <input id="filter-price-range" class="w-full accent-primary-container cursor-pointer" max="180" min="2" type="range" value="180" />
+            <div class="flex justify-between font-label-sm text-outline">
+              <span>۲ میلیون تومان</span>
+              <span>۱۸۰ میلیون تومان</span>
+            </div>
+          </div>
+
+          <!-- Finish / Color Swatches -->
+          <div class="flex flex-col gap-space-sm">
+            <span class="font-label-md font-bold text-on-surface">رنگ‌های اختصاصی اپل</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-filter-color="natural" class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-all text-right">
+                <span class="w-4 h-4 rounded-full bg-[#8E8A83] shrink-0"></span>
+                <span class="font-label-sm font-medium">نچرال تیتانیوم</span>
+              </button>
+              <button type="button" data-filter-color="desert" class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-all text-right">
+                <span class="w-4 h-4 rounded-full bg-[#C2B5A5] shrink-0"></span>
+                <span class="font-label-sm font-medium">دیزرت تیتانیوم</span>
+              </button>
+              <button type="button" data-filter-color="black" class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-all text-right">
+                <span class="w-4 h-4 rounded-full bg-[#202124] shrink-0"></span>
+                <span class="font-label-sm font-medium">اسپیس بلک</span>
+              </button>
+              <button type="button" data-filter-color="silver" class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-all text-right">
+                <span class="w-4 h-4 rounded-full bg-[#E5E6E8] shrink-0 border border-black/10"></span>
+                <span class="font-label-sm font-medium">نقره‌ای / سفید</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Part Numbers -->
+          <div class="flex flex-col gap-space-sm">
+            <span class="font-label-md font-bold text-on-surface">پارت‌نامبر</span>
+            <div class="flex flex-col gap-1.5 font-body-sm">
+              <label class="flex items-center gap-2 p-1.5 cursor-pointer">
+                <input data-filter-part="ZA/A" class="w-4 h-4 rounded accent-primary-container" type="checkbox" />
+                <span>ZA/A (دو سیم‌کارت فیزیکی)</span>
+              </label>
+              <label class="flex items-center gap-2 p-1.5 cursor-pointer">
+                <input data-filter-part="CH/A" class="w-4 h-4 rounded accent-primary-container" type="checkbox" />
+                <span>CH/A (چین - دو سیم‌کارت)</span>
+              </label>
+              <label class="flex items-center gap-2 p-1.5 cursor-pointer">
+                <input data-filter-part="LL/A" class="w-4 h-4 rounded accent-primary-container" type="checkbox" />
+                <span>LL/A (آمریکا / جهانی)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Toggles -->
+          <div class="flex flex-col gap-2">
+            <label class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low cursor-pointer">
+              <span class="font-label-md font-bold text-on-surface">فقط کالاهای موجود</span>
+              <input id="filter-instock" class="w-4 h-4 rounded accent-primary-container" type="checkbox" />
+            </label>
+            <label class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low cursor-pointer">
+              <span class="font-label-md font-bold text-on-surface">ارسال فوری تهران (۳ ساعته)</span>
+              <input id="filter-express" class="w-4 h-4 rounded accent-primary-container" type="checkbox" />
+            </label>
+          </div>
+
+          <button id="filter-clear-btn" class="w-full py-2.5 rounded-full bg-surface-container-high hover:bg-surface-container text-on-surface font-label-md font-bold transition-all text-center" type="button">
+            پاک‌کردن فیلترها
+          </button>
+        </div>
+      </aside>
+
+      <!-- Left Main Catalog Section -->
+      <section class="flex-1 flex flex-col gap-space-lg w-full min-w-0">
+        <!-- Sorting Toolbar -->
+        <div class="w-full bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+          <div class="flex items-center gap-space-sm flex-wrap">
+            <span class="font-label-md text-outline font-medium flex items-center gap-1">
+              <span class="material-symbols-outlined text-[18px]">sort</span>
+              <span>مرتب‌سازی:</span>
+            </span>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button data-sort="newest" class="px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-sm font-bold shadow-sm whitespace-nowrap" type="button">جدیدترین‌ها</button>
+              <button data-sort="bestseller" class="px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-sm font-medium whitespace-nowrap" type="button">پرفروش‌ترین</button>
+              <button data-sort="expensive" class="px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-sm font-medium whitespace-nowrap" type="button">گران‌ترین</button>
+              <button data-sort="cheapest" class="px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-sm font-medium whitespace-nowrap" type="button">ارزان‌ترین</button>
+              <button data-sort="discount" class="px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-sm font-medium whitespace-nowrap" type="button">بیشترین تخفیف</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 self-end sm:self-auto">
+            <button id="view-mode-grid" type="button" aria-label="نمای شبکه‌ای" class="w-9 h-9 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">grid_view</span>
+            </button>
+            <button id="view-mode-list" type="button" aria-label="نمای لیستی" class="w-9 h-9 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">view_list</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="catalog-products-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-space-lg"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پنل مدیریت پیشرفته | ماهان اپل استور</title>
+  <meta name="description" content="داشبورد مدیریت فروشگاه ماهان اپل استور: مدیریت محصولات، سفارش‌ها، مشتریان VIP، کدهای تخفیف، محتوای CMS و تنظیمات سئو." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/app.js"></script>
+  <script defer src="assets/admin.js"></script>
+</head>
+<body data-page="admin" class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+  <!-- Admin Authentication Gate (blocks admin workspace until verified by server) -->
+  <div id="admin-auth-gate" class="min-h-screen flex items-center justify-center p-6 bg-surface">
+    <div class="w-full max-w-md rounded-3xl bg-surface-container-lowest p-8 shadow-xl flex flex-col gap-6">
+      <div class="flex items-center gap-3 pb-4 border-b border-outline-variant/15">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCa0FzdrWZbRlVgmSQGBWFxIjeBSsbahwkXb50ET89MM2VYEMI3e5N4cKR8-Te1yTJ7EM1VOcC9QesSiInJtIlX-uvt34uS9J4ZzZYvz4i6qzMWy1hY_B2vZqLdqZ-GNIoevw9Mz6noGqWY81YOdK7c5kuBZm9l00FNfThlcaICGKeRi9jLZTIQmLW4brPJBcZBkgWfdXXa30FK8IF6GntwLlOOZhaLm3FomIOea-KaJwRKZdhw2p41OE5u" alt="Mahan" referrerpolicy="no-referrer" class="w-10 h-10 rounded-full object-cover" />
+        <div>
+          <h1 class="font-headline-sm font-bold text-on-surface">ورود مدیر ماهان اپل استور</h1>
+          <p id="admin-gate-subtitle" class="text-label-sm text-outline">در حال بررسی نشست مدیریتی...</p>
+        </div>
+      </div>
+
+      <!-- Standard Admin Login -->
+      <form id="admin-login-form" class="hidden flex flex-col gap-4">
+        <div>
+          <label class="block text-label-md font-bold mb-1.5">ایمیل مدیر</label>
+          <input id="adm-login-email" type="email" required placeholder="admin@mahanapple.ir" class="w-full rounded-xl bg-surface-container-low px-4 py-3 text-body-md dir-ltr text-right focus:outline-none focus:ring-2 focus:ring-primary/30" />
+        </div>
+        <div>
+          <label class="block text-label-md font-bold mb-1.5">رمز عبور مدیریت</label>
+          <input id="adm-login-password" type="password" required placeholder="••••••••" class="w-full rounded-xl bg-surface-container-low px-4 py-3 text-body-md dir-ltr text-right focus:outline-none focus:ring-2 focus:ring-primary/30" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-primary-container hover:bg-primary text-on-primary-container font-label-lg font-bold shadow-md transition-all">ورود به داشبورد مدیریت</button>
+      </form>
+
+      <!-- First-Run Admin Setup (shown only if no admin credential exists on server) -->
+      <form id="admin-bootstrap-form" class="hidden flex flex-col gap-4">
+        <div class="rounded-2xl bg-primary-fixed/40 p-3.5 text-body-sm text-on-surface">
+          هیچ رمز مدیریتی روی سرور تنظیم نشده است. برای اولین راه‌اندازی، ایمیل و رمز عبور مدیر (حداقل ۸ کاراکتر) را تعیین کنید.
+        </div>
+        <div>
+          <label class="block text-label-md font-bold mb-1.5">ایمیل مدیر</label>
+          <input id="adm-boot-email" type="email" required placeholder="admin@mahanapple.ir" class="w-full rounded-xl bg-surface-container-low px-4 py-3 text-body-md dir-ltr text-right focus:outline-none focus:ring-2 focus:ring-primary/30" />
+        </div>
+        <div>
+          <label class="block text-label-md font-bold mb-1.5">رمز عبور جدید (حداقل ۸ کاراکتر)</label>
+          <input id="adm-boot-password" type="password" required minlength="8" class="w-full rounded-xl bg-surface-container-low px-4 py-3 text-body-md dir-ltr text-right focus:outline-none focus:ring-2 focus:ring-primary/30" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-primary-container hover:bg-primary text-on-primary-container font-label-lg font-bold shadow-md transition-all">ایجاد حساب مدیر و ورود</button>
+      </form>
+
+      <a href="index.html" class="text-center text-label-md font-bold text-primary hover:underline">بازگشت به فروشگاه</a>
+    </div>
+  </div>
+
+  <div id="admin-app-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
+    <!-- Persistent RTL Admin Sidebar -->
+    <aside id="admin-sidebar" class="hidden lg:flex lg:w-72 shrink-0 bg-surface-container-lowest border-l border-outline-variant/20 p-5 flex-col justify-between gap-6 fixed lg:sticky top-0 right-0 h-screen z-50 shadow-xl lg:shadow-none overflow-y-auto">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-outline-variant/15">
+          <a href="index.html" class="flex items-center gap-2.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCa0FzdrWZbRlVgmSQGBWFxIjeBSsbahwkXb50ET89MM2VYEMI3e5N4cKR8-Te1yTJ7EM1VOcC9QesSiInJtIlX-uvt34uS9J4ZzZYvz4i6qzMWy1hY_B2vZqLdqZ-GNIoevw9Mz6noGqWY81YOdK7c5kuBZm9l00FNfThlcaICGKeRi9jLZTIQmLW4brPJBcZBkgWfdXXa30FK8IF6GntwLlOOZhaLm3FomIOea-KaJwRKZdhw2p41OE5u" alt="Mahan" referrerpolicy="no-referrer" class="w-9 h-9 rounded-full object-cover" />
+            <div>
+              <span class="font-label-lg font-bold text-on-surface block">ماهان اپل استور</span>
+              <span class="text-label-sm text-primary font-bold">Executive Admin v2</span>
+            </div>
+          </a>
+        </div>
+
+        <nav class="flex flex-col gap-1.5">
+          <button type="button" data-admin-nav="dashboard" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-label-lg bg-primary-container text-on-primary-container font-bold shadow-sm">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span>نمای کلی (داشبورد)</span>
+          </button>
+          <button type="button" data-admin-nav="products" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-label-lg text-on-surface-variant hover:bg-surface-container-low font-medium">
+            <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+            <span>مدیریت محصولات</span>
+          </button>
+          <button type="button" data-admin-nav="add-product" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-label-lg text-on-surface-variant hover:bg-surface-container-low font-medium">
+            <span class="material-symbols-outlined text-[20px]">add_box</span>
+            <span>افزودن / ویرایش کالا</span>
+          </button>
+          <button type="button" data-admin-nav="categories" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-label-lg text-on-surface-variant hover:bg-surface-container-low font-medium">
+            <span class="material-symbols-outlined text-[20px]">account_tree</span>
+            <span>دسته‌بندی‌ها</span>
+          </button>
+          <button type="button" data-admin-nav="orders" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-label-lg text-on-surface-variant hover:bg-surface-container-low font-medium">
+            <span class="material-symbols-outlined text-[20px]">shopping_cart_checkout</span>
+            <span>سفارش‌ها و ارسال</span>
+          </button>
+          <button type="button" data-admin-nav="customers" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-label-lg text-on-surface-variant hover:bg-surface-container-low font-medium">
+            <span class="material-symbols-outlined text-[20px]">group</span>
+            <span>مشتریان VIP</span>
+          </button>
+          <button type="button" data-admin-nav="discounts" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-label-lg text-on-surface-variant hover:bg-surface-container-low font-medium">
+            <span class="material-symbols-outlined text-[20px]">local_offer</span>
+            <span>کدهای تخفیف</span>
+          </button>
+          <button type="button" data-admin-nav="cms-content" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-label-lg text-on-surface-variant hover:bg-surface-container-low font-medium">
+            <span class="material-symbols-outlined text-[20px]">web</span>
+            <span>محتوای صفحات (CMS)</span>
+          </button>
+          <button type="button" data-admin-nav="settings" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-label-lg text-on-surface-variant hover:bg-surface-container-low font-medium">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span>تنظیمات و سئو</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-outline-variant/15 flex flex-col gap-2">
+        <a href="index.html" class="w-full py-2.5 px-4 rounded-xl bg-surface-container-low hover:bg-primary-container hover:text-white font-label-md font-bold flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[18px]">storefront</span>
+          <span>مشاهده نمای فروشگاه</span>
+        </a>
+        <button id="adm-logout-btn" type="button" class="w-full py-2.5 px-4 rounded-xl text-error hover:bg-error-container/30 font-label-md font-bold flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+          <span>خروج مدیر</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Admin Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-40 h-16 glass-header border-b border-outline-variant/15 px-6 flex items-center justify-between gap-4 no-print">
+        <div class="flex items-center gap-3">
+          <button id="admin-mobile-toggle" type="button" class="lg:hidden w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <span class="font-headline-sm font-bold text-on-surface">داشبورد مدیریت ماهان</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="index.html" class="px-4 py-1.5 rounded-full bg-primary-fixed text-primary text-label-sm font-bold hover:bg-primary-container hover:text-white transition-colors whitespace-nowrap">نمایش زنده سایت</a>
+          <a href="account.html" class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">person</span></a>
+        </div>
+      </header>
+
+      <main class="p-6 lg:p-8 flex flex-col gap-8">
+        <!-- 1. DASHBOARD OVERVIEW -->
+        <section data-admin-section="dashboard" class="flex flex-col gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm">
+              <span class="text-label-sm text-outline">فروش ثبت‌شده</span>
+              <div id="adm-kpi-revenue" class="font-headline-sm font-bold text-primary mt-1 tabular-nums">۰ تومان</div>
+            </div>
+            <div class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm">
+              <span class="text-label-sm text-outline">وضعیت سفارش‌ها</span>
+              <div id="adm-kpi-orders" class="font-headline-sm font-bold text-on-surface mt-1">۰ سفارش</div>
+            </div>
+            <div class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm">
+              <span class="text-label-sm text-outline">تنوع محصولات</span>
+              <div id="adm-kpi-products" class="font-headline-sm font-bold text-on-surface mt-1">۱۲ کالا</div>
+            </div>
+            <div class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm">
+              <span class="text-label-sm text-outline">باشگاه مشتریان VIP</span>
+              <div id="adm-kpi-customers" class="font-headline-sm font-bold text-amber-600 mt-1">۴ عضو ویژه</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <!-- Revenue Chart -->
+            <div class="xl:col-span-8 rounded-3xl bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-6">
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <span class="text-label-sm text-outline block">گزارش فروش دوره انتخابی</span>
+                  <h2 id="adm-chart-total" class="font-headline-md font-bold text-on-surface mt-0.5">۳,۲۴۰,۰۰۰,۰۰۰ تومان</h2>
+                </div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button type="button" data-chart-period="today" class="px-3.5 py-1.5 rounded-full text-label-sm font-bold bg-surface-container-low">امروز</button>
+                  <button type="button" data-chart-period="week" class="px-3.5 py-1.5 rounded-full text-label-sm font-bold bg-surface-container-low">۷ روز</button>
+                  <button type="button" data-chart-period="month" class="px-3.5 py-1.5 rounded-full text-label-sm font-bold bg-primary-container text-white">ماهانه</button>
+                  <button type="button" data-chart-period="year" class="px-3.5 py-1.5 rounded-full text-label-sm font-bold bg-surface-container-low">سالانه</button>
+                </div>
+              </div>
+              <div id="adm-chart-bars" class="h-56 flex items-end justify-between gap-3 pt-4 border-b border-outline-variant/20"></div>
+            </div>
+
+            <!-- Low Stock Alerts -->
+            <div class="xl:col-span-4 rounded-3xl bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-4">
+              <h2 class="font-headline-sm font-bold text-on-surface flex items-center gap-2">
+                <span class="material-symbols-outlined text-amber-500">warning</span>
+                <span>هشدار اتمام موجودی انبار</span>
+              </h2>
+              <div id="adm-low-stock-list" class="flex flex-col gap-3"></div>
+            </div>
+          </div>
+
+          <!-- Recent Orders Table -->
+          <div class="rounded-3xl bg-surface-container-lowest p-6 shadow-sm overflow-x-auto">
+            <h2 class="font-headline-sm font-bold text-on-surface mb-4">آخرین سفارش‌های ثبت‌شده</h2>
+            <table class="w-full text-right text-body-sm min-w-[640px]">
+              <thead>
+                <tr class="border-b border-outline-variant/20 text-outline text-label-sm">
+                  <th class="pb-3 px-3">کد پیگیری</th>
+                  <th class="pb-3 px-3">نام مشتری</th>
+                  <th class="pb-3 px-3">روش ارسال</th>
+                  <th class="pb-3 px-3">مبلغ کل</th>
+                  <th class="pb-3 px-3">وضعیت</th>
+                </tr>
+              </thead>
+              <tbody id="adm-recent-orders"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 2. PRODUCTS LIST -->
+        <section data-admin-section="products" class="hidden flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <h1 class="font-headline-md font-bold">مدیریت کاتالوگ محصولات اپل</h1>
+            <button type="button" data-admin-nav="add-product" class="px-5 py-2.5 rounded-full bg-primary-container text-white font-label-md font-bold flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]">add</span>
+              <span>افزودن کالای جدید</span>
+            </button>
+          </div>
+          <div class="rounded-2xl bg-surface-container-lowest p-4 shadow-sm flex flex-wrap gap-3">
+            <input id="adm-prod-search" type="text" placeholder="جستجو بر اساس نام یا SKU..." class="flex-1 min-w-[220px] rounded-xl bg-surface-container-low px-4 py-2.5 text-body-md" />
+            <select id="adm-prod-cat-filter" class="rounded-xl bg-surface-container-low px-4 py-2.5 text-body-md">
+              <option value="all">همه دسته‌بندی‌ها</option>
+              <option value="iphone">آیفون</option>
+              <option value="macbook">مک‌بوک</option>
+              <option value="ipad">آی‌پد</option>
+              <option value="watch">اپل واچ</option>
+              <option value="audio">ایرپادز و صوتی</option>
+              <option value="accessories">لوازم جانبی</option>
+            </select>
+          </div>
+          <div class="rounded-3xl bg-surface-container-lowest p-5 shadow-sm overflow-x-auto">
+            <table class="w-full text-right text-body-sm min-w-[780px]">
+              <thead>
+                <tr class="border-b border-outline-variant/20 text-outline text-label-sm">
+                  <th class="pb-3 px-3">محصول و SKU</th>
+                  <th class="pb-3 px-3">دسته</th>
+                  <th class="pb-3 px-3">قیمت فروش</th>
+                  <th class="pb-3 px-3">موجودی</th>
+                  <th class="pb-3 px-3">انتشار</th>
+                  <th class="pb-3 px-3">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="adm-products-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. ADD / EDIT PRODUCT -->
+        <section data-admin-section="add-product" class="hidden flex flex-col gap-6">
+          <div class="flex items-center justify-between gap-4">
+            <h1 id="adm-product-form-heading" class="font-headline-md font-bold">افزودن محصول جدید به کاتالوگ ماهان</h1>
+            <button id="pf-reset-btn" type="button" class="px-4 py-2 rounded-full bg-surface-container-high text-label-md font-bold">فرم خالی جدید</button>
+          </div>
+
+          <form id="adm-product-form" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-8 rounded-3xl bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-label-md font-bold mb-1">عنوان فارسی محصول</label>
+                  <input id="pf-title" type="text" required class="w-full rounded-xl bg-surface-container-low px-4 py-2.5 text-body-md" />
+                </div>
+                <div>
+                  <label class="block text-label-md font-bold mb-1">عنوان انگلیسی (EN)</label>
+                  <input id="pf-entitle" type="text" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5 text-body-md dir-ltr text-left" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-label-md font-bold mb-1">کد انبار (SKU)</label>
+                  <input id="pf-sku" type="text" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5 font-mono text-body-sm dir-ltr text-left" />
+                </div>
+                <div>
+                  <label class="block text-label-md font-bold mb-1">دسته‌بندی</label>
+                  <select id="pf-category" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5 text-body-md">
+                    <option value="iphone">آیفون</option>
+                    <option value="macbook">مک‌بوک</option>
+                    <option value="ipad">آی‌پد</option>
+                    <option value="watch">اپل واچ</option>
+                    <option value="audio">ایرپادز و صوتی</option>
+                    <option value="accessories">لوازم جانبی</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-label-md font-bold mb-1">پارت‌نامبر</label>
+                  <input id="pf-part" type="text" value="ZA/A" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5 font-mono text-body-sm dir-ltr text-left" />
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-label-sm">
+                <span class="text-outline">پیشنهاد سریع پارت:</span>
+                <button type="button" data-part-chip="ZA/A" class="px-3 py-1 rounded-full bg-surface-container-low hover:bg-primary-fixed font-mono font-bold">ZA/A</button>
+                <button type="button" data-part-chip="CH/A" class="px-3 py-1 rounded-full bg-surface-container-low hover:bg-primary-fixed font-mono font-bold">CH/A</button>
+                <button type="button" data-part-chip="LL/A" class="px-3 py-1 rounded-full bg-surface-container-low hover:bg-primary-fixed font-mono font-bold">LL/A</button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                <div>
+                  <label class="block text-label-md font-bold mb-1">قیمت فروش نهایی (تومان)</label>
+                  <input id="pf-price" type="number" required class="w-full rounded-xl bg-surface-container-low px-4 py-2.5 font-mono text-body-md dir-ltr text-left" />
+                </div>
+                <div>
+                  <label class="block text-label-md font-bold mb-1">قیمت خط‌خورده قبلی</label>
+                  <input id="pf-old-price" type="number" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5 font-mono text-body-md dir-ltr text-left" />
+                </div>
+                <div>
+                  <label class="block text-label-md font-bold mb-1">موجودی انبار</label>
+                  <input id="pf-stock" type="number" value="10" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5 font-mono text-body-md dir-ltr text-left" />
+                </div>
+              </div>
+              <div id="pf-discount-calc" class="text-label-md font-bold text-primary">۳٪ تخفیف خودکار</div>
+
+              <div>
+                <label class="block text-label-md font-bold mb-1">توضیح کوتاه محصول</label>
+                <textarea id="pf-short" rows="2" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5 text-body-md"></textarea>
+              </div>
+              <div>
+                <label class="block text-label-md font-bold mb-1">لینک تصویر محصول (URL)</label>
+                <input id="pf-image" type="url" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5 font-mono text-body-sm dir-ltr text-left" />
+              </div>
+              <button type="submit" class="w-fit px-8 py-3 rounded-full bg-primary-container hover:bg-primary text-white font-label-lg font-bold shadow-md">ذخیره و انتشار در فروشگاه</button>
+            </div>
+
+            <!-- Live Google SERP Preview -->
+            <div class="lg:col-span-4 rounded-3xl bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-3">
+              <span class="text-label-sm font-bold text-outline">پیش‌نمایش سئو گوگل (SERP)</span>
+              <div class="p-4 rounded-2xl bg-surface-container-low">
+                <div class="text-label-sm text-emerald-700 font-mono dir-ltr text-left">https://mahanapple.ir/product</div>
+                <div id="pf-serp-title" class="text-primary font-bold text-body-lg mt-1">نام محصول | ماهان اپل استور</div>
+                <div id="pf-serp-desc" class="text-body-sm text-on-surface-variant mt-1 leading-relaxed"></div>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- 4. CATEGORIES -->
+        <section data-admin-section="categories" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8 flex flex-col gap-4">
+            <h1 class="font-headline-md font-bold">ساختار درختی دسته‌بندی‌ها</h1>
+            <div id="adm-categories-tree" class="flex flex-col gap-3"></div>
+          </div>
+          <form id="adm-add-cat-form" class="lg:col-span-4 rounded-3xl bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-3">
+            <h2 class="font-headline-sm font-bold">افزودن دسته‌بندی جدید</h2>
+            <input id="cat-new-name" type="text" placeholder="نام فارسی (مثلاً: ویژن پرو)" class="rounded-xl bg-surface-container-low px-4 py-2.5" />
+            <input id="cat-new-en" type="text" placeholder="نام انگلیسی (Vision Pro)" class="rounded-xl bg-surface-container-low px-4 py-2.5 dir-ltr text-left" />
+            <input id="cat-new-slug" type="text" placeholder="/vision-pro" class="rounded-xl bg-surface-container-low px-4 py-2.5 font-mono dir-ltr text-left" />
+            <button type="submit" class="py-3 rounded-full bg-primary-container text-white font-label-md font-bold">ثبت دسته‌بندی</button>
+          </form>
+        </section>
+
+        <!-- 5. ORDERS -->
+        <section data-admin-section="orders" class="hidden flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h1 class="font-headline-md font-bold">مدیریت سفارش‌ها و ارسال</h1>
+            <div class="flex gap-2 flex-wrap">
+              <input id="adm-order-search" type="text" placeholder="کد سفارش یا نام خریدار..." class="rounded-xl bg-surface-container-lowest px-4 py-2 text-body-sm shadow-sm" />
+              <select id="adm-order-scope-filter" class="rounded-xl bg-surface-container-lowest px-4 py-2 text-body-sm shadow-sm">
+                <option value="real">سفارش‌های واقعی</option>
+                <option value="demo">رکوردهای آزمایشی</option>
+                <option value="all">همه (واقعی + آزمایشی)</option>
+              </select>
+              <select id="adm-order-status-filter" class="rounded-xl bg-surface-container-lowest px-4 py-2 text-body-sm shadow-sm">
+                <option value="all">همه وضعیت‌ها</option>
+                <option value="awaiting_payment">در انتظار پرداخت</option>
+                <option value="processing">در حال بسته‌بندی</option>
+                <option value="shipped">تحویل به سفیر</option>
+                <option value="delivered">تحویل شده</option>
+                <option value="cancelled">لغو شده</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+            <div class="xl:col-span-7 rounded-3xl bg-surface-container-lowest p-5 shadow-sm overflow-x-auto">
+              <table class="w-full text-right text-body-sm min-w-[540px]">
+                <thead>
+                  <tr class="border-b border-outline-variant/20 text-outline text-label-sm">
+                    <th class="pb-3 px-3">کد</th>
+                    <th class="pb-3 px-3">مشتری</th>
+                    <th class="pb-3 px-3">زمان</th>
+                    <th class="pb-3 px-3">مبلغ</th>
+                    <th class="pb-3 px-3">وضعیت</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-orders-tbody"></tbody>
+              </table>
+            </div>
+            <div id="adm-order-inspector" class="xl:col-span-5 rounded-3xl bg-surface-container-lowest p-6 shadow-sm"></div>
+          </div>
+        </section>
+
+        <!-- 6. CUSTOMERS -->
+        <section data-admin-section="customers" class="hidden flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h1 class="font-headline-md font-bold">مدیریت مشتریان و اعضای VIP</h1>
+            <div class="flex gap-2 flex-wrap">
+              <select id="adm-cust-scope-filter" class="rounded-xl bg-surface-container-lowest px-4 py-2.5 text-body-sm shadow-sm">
+                <option value="real">مشتریان واقعی</option>
+                <option value="demo">مشتریان آزمایشی</option>
+                <option value="all">همه</option>
+              </select>
+              <input id="adm-cust-search" type="text" placeholder="جستجوی نام، موبایل یا شهر..." class="rounded-xl bg-surface-container-lowest px-4 py-2.5 text-body-sm shadow-sm w-72" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+            <div class="xl:col-span-8 rounded-3xl bg-surface-container-lowest p-5 shadow-sm overflow-x-auto">
+              <table class="w-full text-right text-body-sm min-w-[560px]">
+                <thead>
+                  <tr class="border-b border-outline-variant/20 text-outline text-label-sm">
+                    <th class="pb-3 px-3">مشتری</th>
+                    <th class="pb-3 px-3">سطح</th>
+                    <th class="pb-3 px-3">منطقه</th>
+                    <th class="pb-3 px-3">سفارش</th>
+                    <th class="pb-3 px-3">مجموع خرید</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-customers-tbody"></tbody>
+              </table>
+            </div>
+            <div id="adm-customer-sheet" class="xl:col-span-4 rounded-3xl bg-surface-container-lowest p-6 shadow-sm"></div>
+          </div>
+        </section>
+
+        <!-- 7. DISCOUNTS -->
+        <section data-admin-section="discounts" class="hidden grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <div class="xl:col-span-8 rounded-3xl bg-surface-container-lowest p-6 shadow-sm overflow-x-auto">
+            <h1 class="font-headline-md font-bold mb-4">کدهای تخفیف فعال و کمپین‌ها</h1>
+            <table class="w-full text-right text-body-sm min-w-[580px]">
+              <thead>
+                <tr class="border-b border-outline-variant/20 text-outline text-label-sm">
+                  <th class="pb-3 px-3">کد</th>
+                  <th class="pb-3 px-3">توضیح</th>
+                  <th class="pb-3 px-3">مقدار</th>
+                  <th class="pb-3 px-3">مصرف</th>
+                  <th class="pb-3 px-3">وضعیت</th>
+                  <th class="pb-3 px-3">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="adm-coupons-tbody"></tbody>
+            </table>
+          </div>
+          <form id="adm-add-coupon-form" class="xl:col-span-4 rounded-3xl bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-3">
+            <h2 class="font-headline-sm font-bold">ساخت کد تخفیف جدید</h2>
+            <div class="flex gap-2">
+              <input id="cp-code" type="text" placeholder="MAHAN-1404" class="flex-1 rounded-xl bg-surface-container-low px-3.5 py-2.5 font-mono dir-ltr text-left" />
+              <button id="adm-gen-coupon-code" type="button" class="px-3 rounded-xl bg-surface-container-high text-label-sm font-bold">ساخت تصادفی</button>
+            </div>
+            <input id="cp-desc" type="text" placeholder="توضیح کمپین" class="rounded-xl bg-surface-container-low px-4 py-2.5" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="cp-type" class="rounded-xl bg-surface-container-low px-3 py-2.5">
+                <option value="fixed">مبلغ ثابت (تومان)</option>
+                <option value="percentage">درصدی (٪)</option>
+              </select>
+              <input id="cp-value" type="number" placeholder="مقدار (مثلا 1500000 یا 10)" class="rounded-xl bg-surface-container-low px-3 py-2.5 dir-ltr text-left" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="cp-min" type="number" value="10000000" placeholder="حداقل سبد" class="rounded-xl bg-surface-container-low px-3 py-2.5 dir-ltr text-left" />
+              <input id="cp-limit" type="number" value="200" placeholder="سقف تعداد" class="rounded-xl bg-surface-container-low px-3 py-2.5 dir-ltr text-left" />
+            </div>
+            <button type="submit" class="py-3 rounded-full bg-primary-container text-white font-label-md font-bold">انتشار کد تخفیف</button>
+          </form>
+        </section>
+
+        <!-- 8. CMS CONTENT MANAGER -->
+        <section data-admin-section="cms-content" class="hidden flex flex-col gap-6">
+          <div>
+            <h1 class="font-headline-md font-bold">مدیریت محتوای صفحه اصلی و درباره ما (CMS)</h1>
+            <p class="text-body-sm text-on-surface-variant mt-1">هر تغییری که اینجا ذخیره کنید، بلافاصله در صفحه اصلی و صفحه درباره ما اعمال می‌شود.</p>
+          </div>
+          <form id="adm-cms-form" class="rounded-3xl bg-surface-container-lowest p-6 sm:p-8 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-label-md font-bold mb-1">نشان بالای تیتر هیرو</label>
+              <input id="cms-in-hero-badge" type="text" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5" />
+            </div>
+            <div>
+              <label class="block text-label-md font-bold mb-1">تیتر اصلی بخش هیرو (H1)</label>
+              <input id="cms-in-hero-title" type="text" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-label-md font-bold mb-1">زیرتیتر بخش هیرو</label>
+              <textarea id="cms-in-hero-subtitle" rows="2" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5"></textarea>
+            </div>
+            <div>
+              <label class="block text-label-md font-bold mb-1">تیتر بنر مک‌بوک پرو</label>
+              <input id="cms-in-mac-title" type="text" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5" />
+            </div>
+            <div>
+              <label class="block text-label-md font-bold mb-1">تیتر بنر اکوسیستم و مگ‌سیف</label>
+              <input id="cms-in-eco-title" type="text" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5" />
+            </div>
+            <div>
+              <label class="block text-label-md font-bold mb-1">توضیح بنر مک‌بوک</label>
+              <textarea id="cms-in-mac-subtitle" rows="2" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5"></textarea>
+            </div>
+            <div>
+              <label class="block text-label-md font-bold mb-1">توضیح بنر اکوسیستم</label>
+              <textarea id="cms-in-eco-subtitle" rows="2" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5"></textarea>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-label-md font-bold mb-1">تیتر داستان برند (درباره ما)</label>
+              <input id="cms-in-about-title" type="text" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-label-md font-bold mb-1">متن درباره ماهان اپل استور</label>
+              <textarea id="cms-in-about-body" rows="3" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5"></textarea>
+            </div>
+            <div>
+              <label class="block text-label-md font-bold mb-1">نشانی شوروم مرکزی</label>
+              <input id="cms-in-store-address" type="text" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-label-md font-bold mb-1">شماره تماس فروشگاه</label>
+                <input id="cms-in-store-phone" type="text" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5 dir-ltr text-left" />
+              </div>
+              <div>
+                <label class="block text-label-md font-bold mb-1">آیدی تلگرام</label>
+                <input id="cms-in-telegram" type="text" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5 dir-ltr text-left" />
+              </div>
+            </div>
+            <div class="md:col-span-2 pt-2">
+              <button type="submit" class="px-8 py-3 rounded-full bg-primary-container hover:bg-primary text-white font-label-lg font-bold shadow-md">ذخیره و انتشار تغییرات CMS</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 9. SETTINGS & SEO -->
+        <section data-admin-section="settings" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <form id="adm-settings-form" class="lg:col-span-8 rounded-3xl bg-surface-container-lowest p-6 sm:p-8 shadow-sm flex flex-col gap-4">
+            <h1 class="font-headline-md font-bold mb-2">تنظیمات عمومی فروشگاه و سئو</h1>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-label-md font-bold mb-1">نام فارسی فروشگاه</label>
+                <input id="set-name-fa" type="text" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5" />
+              </div>
+              <div>
+                <label class="block text-label-md font-bold mb-1">نام انگلیسی برند</label>
+                <input id="set-name-en" type="text" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5 dir-ltr text-left" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-label-md font-bold mb-1">تلفن پشتیبانی</label>
+                <input id="set-phone" type="text" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5 dir-ltr text-left" />
+              </div>
+              <div>
+                <label class="block text-label-md font-bold mb-1">ایمیل پشتیبانی</label>
+                <input id="set-email" type="email" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5 dir-ltr text-left" />
+              </div>
+              <div>
+                <label class="block text-label-md font-bold mb-1">آستانه ارسال رایگان (تومان)</label>
+                <input id="set-free-ship" type="number" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5 dir-ltr text-left" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-label-md font-bold mb-1">نشانی دفتر مرکزی</label>
+              <input id="set-address" type="text" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5" />
+            </div>
+            <div class="pt-3 border-t border-outline-variant/15 flex flex-col gap-3">
+              <h2 class="font-headline-sm font-bold">پیکربندی سئو موتورهای جستجو</h2>
+              <input id="set-seo-title" type="text" placeholder="عنوان سئو" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5" />
+              <textarea id="set-seo-desc" rows="2" placeholder="توضیحات متا" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5"></textarea>
+              <input id="set-seo-slug" type="url" placeholder="https://mahanapple.ir" class="w-full rounded-xl bg-surface-container-low px-4 py-2.5 font-mono dir-ltr text-left" />
+            </div>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="submit" class="px-7 py-3 rounded-full bg-primary-container text-white font-label-lg font-bold shadow-md">ذخیره تنظیمات</button>
+              <button id="adm-reset-demo-btn" type="button" class="px-5 py-3 rounded-full bg-error-container text-on-error-container font-label-md font-bold">بازنشانی داده‌های پیش‌فرض</button>
+            </div>
+          </form>
+
+          <div class="lg:col-span-4 rounded-3xl bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-3">
+            <span class="text-label-sm font-bold text-outline">پیش‌نمایش زنده سایت در گوگل</span>
+            <div class="p-4 rounded-2xl bg-surface-container-low">
+              <div id="set-serp-preview-slug" class="text-label-sm text-emerald-700 font-mono dir-ltr text-left">https://mahanapple.ir</div>
+              <div id="set-serp-preview-title" class="text-primary font-bold text-body-lg mt-1">ماهان اپل استور</div>
+              <div id="set-serp-preview-desc" class="text-body-sm text-on-surface-variant mt-1 leading-relaxed"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

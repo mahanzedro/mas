@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پروفایل و پیگیری سفارش‌ها | ماهان اپل استور</title>
+  <meta name="description" content="داشبورد حساب کاربری ماهان اپل استور: مشاهده سفارش‌ها، استعلام گارانتی دستگاه‌های اپل، آدرس‌ها، علاقه‌مندی‌ها و ماهان کلاب." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="account" class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+  <div id="site-header"></div>
+
+  <main class="w-full pt-16 bg-surface min-h-[75vh]">
+    <section id="acc-guest-prompt" class="hidden max-w-xl mx-auto px-6 py-20 text-center">
+      <div class="rounded-3xl bg-surface-container-lowest p-8 sm:p-10 shadow-sm flex flex-col items-center gap-4">
+        <div class="w-16 h-16 rounded-full bg-primary-fixed text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[32px]">lock</span>
+        </div>
+        <h1 class="font-headline-md font-bold text-on-surface">ورود به حساب کاربری الزامی است</h1>
+        <p class="text-body-md text-on-surface-variant">برای مشاهده سفارش‌ها، گارانتی دستگاه‌ها و نشانی‌های تحویل خود ابتدا وارد شوید.</p>
+        <a href="auth.html?next=account.html" class="px-7 py-3 rounded-full bg-primary-container hover:bg-primary text-on-primary-container font-label-lg font-bold shadow-md transition-all">ورود / عضویت با پیامک</a>
+      </div>
+    </section>
+
+    <section id="acc-dashboard-shell" class="hidden max-w-7xl mx-auto px-6 lg:px-12 py-10 flex flex-col lg:flex-row gap-8 items-start">
+      <!-- Sidebar -->
+      <aside class="w-full lg:w-72 shrink-0 rounded-3xl bg-surface-container-lowest p-5 shadow-sm flex flex-col gap-5">
+        <div class="flex items-center gap-3 pb-4 border-b border-outline-variant/15">
+          <img id="acc-user-avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNT2_q36LBxtEdidWvVfh78rLlrP4HMFrY1pup-5HhkVufjOo3DTv_y_9V0AdEbnAa_fIXrFiqIn5On0IPixK-0lz_U0MZvtUkhXhLOiiK3usdRG57f6VY7ymP8KDraR_TAUKFybkpNEpsiENExbxTEpd6COdkcFhDMHpVJF0c6cb9WqVq3DVFR6fyBQ2_hmingTKv0FLgsKiBDhTpsTfV1_m7jBffCf21UMIyQ52o" alt="کاربر ماهان" referrerpolicy="no-referrer" class="w-12 h-12 rounded-full object-cover" />
+          <div class="min-w-0">
+            <div id="acc-user-name" class="font-headline-sm font-bold text-on-surface truncate">کاربر ماهان</div>
+            <div id="acc-user-phone" class="text-label-sm text-outline dir-ltr text-right"></div>
+          </div>
+        </div>
+
+        <nav class="flex flex-col gap-1.5">
+          <button type="button" data-acc-tab="overview" class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl font-label-md bg-primary-container text-on-primary-container font-bold shadow-sm">
+            <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>پیشخوان حساب</span></span>
+          </button>
+          <button type="button" data-acc-tab="orders" class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl font-label-md text-on-surface-variant hover:bg-surface-container-low font-medium">
+            <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>سفارش‌ها و فاکتورها</span></span>
+          </button>
+          <button type="button" data-acc-tab="devices" class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl font-label-md text-on-surface-variant hover:bg-surface-container-low font-medium">
+            <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px]">devices</span><span>دستگاه‌ها و گارانتی</span></span>
+          </button>
+          <button type="button" data-acc-tab="addresses" class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl font-label-md text-on-surface-variant hover:bg-surface-container-low font-medium">
+            <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px]">location_on</span><span>نشانی‌های تحویل</span></span>
+          </button>
+          <button type="button" data-acc-tab="wishlist" class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl font-label-md text-on-surface-variant hover:bg-surface-container-low font-medium">
+            <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px]">favorite</span><span>علاقه‌مندی‌ها</span></span>
+          </button>
+          <button type="button" data-acc-tab="club" class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl font-label-md text-on-surface-variant hover:bg-surface-container-low font-medium">
+            <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px]">loyalty</span><span id="acc-club-nav-label">ماهان کلاب</span></span>
+          </button>
+          <button type="button" data-acc-tab="profile" class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl font-label-md text-on-surface-variant hover:bg-surface-container-low font-medium">
+            <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px]">manage_accounts</span><span>ویرایش مشخصات</span></span>
+          </button>
+        </nav>
+
+        <div class="pt-3 border-t border-outline-variant/15 flex flex-col gap-2">
+          <a id="acc-admin-link" href="admin.html" class="hidden w-full py-2.5 px-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md font-bold flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+            <span>ورود به پنل مدیریت</span>
+          </a>
+          <button id="acc-logout-btn" type="button" class="w-full py-2.5 px-4 rounded-xl text-error hover:bg-error-container/30 font-label-md font-bold flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">logout</span>
+            <span>خروج از حساب</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Panels -->
+      <div class="flex-1 w-full min-w-0">
+        <!-- Overview -->
+        <div data-acc-panel="overview" class="flex flex-col gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm">
+              <span class="text-label-sm text-outline">سطح عضویت</span>
+              <div id="acc-kpi-tier" class="font-headline-sm font-bold text-amber-600 mt-1">عادی</div>
+            </div>
+            <div class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm">
+              <span class="text-label-sm text-outline">سفارش‌های فعال</span>
+              <div id="acc-kpi-orders" class="font-headline-sm font-bold text-primary mt-1">۰ سفارش</div>
+            </div>
+            <div class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm">
+              <span class="text-label-sm text-outline">امتیاز ماهان کلاب</span>
+              <div id="acc-kpi-points" class="font-headline-sm font-bold text-on-surface mt-1">۰ امتیاز</div>
+            </div>
+          </div>
+          <div>
+            <h2 class="font-headline-sm font-bold mb-3">آخرین سفارش‌های شما</h2>
+            <div id="acc-overview-orders" class="flex flex-col gap-3"></div>
+          </div>
+        </div>
+
+        <!-- Orders -->
+        <div data-acc-panel="orders" class="hidden flex flex-col gap-4">
+          <h2 class="font-headline-md font-bold">تاریخچه سفارش‌ها و فاکتورها</h2>
+          <div id="acc-orders-list" class="flex flex-col gap-4"></div>
+        </div>
+
+        <!-- Devices -->
+        <div data-acc-panel="devices" class="hidden flex flex-col gap-4">
+          <h2 class="font-headline-md font-bold">دستگاه‌های ثبت‌شده و گارانتی اپل‌کر ماهان</h2>
+          <div id="acc-devices-list" class="flex flex-col gap-3"></div>
+        </div>
+
+        <!-- Addresses -->
+        <div data-acc-panel="addresses" class="hidden flex flex-col gap-6">
+          <h2 class="font-headline-md font-bold">نشانی‌های ذخیره‌شده</h2>
+          <div id="acc-addresses-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          <form id="acc-add-address-form" class="rounded-2xl bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-3">
+            <h3 class="font-headline-sm font-bold">افزودن نشانی جدید</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="new-addr-title" type="text" placeholder="عنوان (مثلاً: دفتر کار)" class="rounded-xl bg-surface-container-low px-4 py-2.5 text-body-md" />
+              <input id="new-addr-postal" type="text" placeholder="کد پستی ۱۰ رقمی" class="rounded-xl bg-surface-container-low px-4 py-2.5 text-body-md dir-ltr text-right" />
+            </div>
+            <input id="new-addr-text" type="text" placeholder="نشانی کامل پستی..." class="rounded-xl bg-surface-container-low px-4 py-2.5 text-body-md" />
+            <button type="submit" class="w-fit px-6 py-2.5 rounded-full bg-primary-container text-white font-label-md font-bold">ذخیره آدرس</button>
+          </form>
+        </div>
+
+        <!-- Wishlist -->
+        <div data-acc-panel="wishlist" class="hidden flex flex-col gap-4">
+          <h2 class="font-headline-md font-bold">لیست علاقه‌مندی‌ها</h2>
+          <div id="acc-wishlist-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+        </div>
+
+        <!-- Club -->
+        <div data-acc-panel="club" class="hidden rounded-3xl bg-surface-container-lowest p-8 shadow-sm flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-label-sm text-primary font-bold">باشگاه وفاداری ماهان اپل استور</span>
+              <h2 id="acc-club-points-heading" class="font-headline-lg font-bold text-on-surface mt-1">۰ امتیاز</h2>
+            </div>
+            <span id="acc-club-tier-badge" class="px-4 py-2 rounded-full bg-amber-100 text-amber-900 font-label-md font-bold">عضو ماهان کلاب</span>
+          </div>
+          <p class="text-body-md text-on-surface-variant">می‌توانید از کد تخفیف اختصاصی <span class="font-mono font-bold text-primary dir-ltr">MAHAN-VIP</span> با ۱,۰۰۰,۰۰۰ تومان تخفیف آنی در سبد خرید خود استفاده کنید.</p>
+          <a href="cart.html" class="w-fit px-6 py-3 rounded-full bg-primary-container text-white font-label-md font-bold">اعمال در سبد خرید</a>
+        </div>
+
+        <!-- Profile -->
+        <div data-acc-panel="profile" class="hidden rounded-3xl bg-surface-container-lowest p-8 shadow-sm">
+          <h2 class="font-headline-md font-bold mb-5">ویرایش اطلاعات فردی</h2>
+          <form id="acc-profile-form" class="flex flex-col gap-4 max-w-xl">
+            <div>
+              <label class="block text-label-md font-bold mb-1">نام و نام خانوادگی</label>
+              <input id="prof-name" type="text" class="w-full rounded-xl bg-surface-container-low px-4 py-3 text-body-md" />
+            </div>
+            <div>
+              <label class="block text-label-md font-bold mb-1">شماره موبایل</label>
+              <input id="prof-phone" type="tel" class="w-full rounded-xl bg-surface-container-low px-4 py-3 text-body-md dir-ltr text-right" />
+            </div>
+            <div>
+              <label class="block text-label-md font-bold mb-1">ایمیل (Apple ID)</label>
+              <input id="prof-email" type="email" class="w-full rounded-xl bg-surface-container-low px-4 py-3 text-body-md dir-ltr text-right" />
+            </div>
+            <button type="submit" class="w-fit px-7 py-3 rounded-full bg-primary-container hover:bg-primary text-white font-label-lg font-bold">ذخیره تغییرات</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Invoice Modal -->
+    <div id="acc-invoice-modal" class="hidden fixed inset-0 z-[110] bg-on-surface/45 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="w-full max-w-xl rounded-3xl bg-surface-container-lowest p-7 shadow-2xl animate-scale-in flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline-sm font-bold">جزئیات و فاکتور رسمی ماهان</h3>
+          <button id="acc-invoice-close" type="button" class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">close</span></button>
+        </div>
+        <div id="acc-invoice-body"></div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="acc-invoice-print" type="button" class="px-5 py-2.5 rounded-full bg-primary-container text-white font-label-md font-bold flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]">print</span>
+            <span>چاپ فاکتور</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

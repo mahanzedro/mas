@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تماس با ما و سفارش فوری تلگرام | ماهان اپل استور</title>
+  <meta name="description" content="نشانی شوروم مرکزی ماهان اپل استور، ساعات کاری، شماره تماس مستقیم و فرم سفارش آنلاین و مشاوره فوری از طریق تلگرام." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="contact" class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+  <div id="site-header"></div>
+
+  <main class="w-full pt-16 bg-surface">
+    <section class="max-w-7xl mx-auto px-6 lg:px-12 py-10">
+      <div class="mb-8">
+        <span class="text-label-sm text-primary font-bold">پشتیبانی و ارتباط مستقیم</span>
+        <h1 class="font-headline-lg text-headline-lg font-bold text-on-surface mt-1">تماس با ماهان اپل استور و سفارش تلگرام</h1>
+        <p class="font-body-md text-on-surface-variant mt-2">پاسخگویی مستقیم کارشناسان فروش برای استعلام موجودی لحظه‌ای، رنگ‌بندی خاص و تحویل فوری ۲ ساعته در تهران.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Info Column -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="rounded-3xl bg-surface-container-lowest p-7 shadow-sm flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-primary-fixed text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[28px]">storefront</span></div>
+            <h2 class="font-headline-sm font-bold">شوروم حضوری ماهان استور</h2>
+            <p id="contact-store-address" class="text-body-md text-on-surface-variant leading-relaxed">تهران، زعفرانیه، مرکز تجاری پالادیوم، طبقه سوم، واحد ۳۰۴</p>
+            <div class="pt-2 border-t border-outline-variant/15 flex items-center justify-between">
+              <span class="text-label-md text-outline">تلفن پشتیبانی:</span>
+              <span id="contact-store-phone" class="font-headline-sm font-bold text-on-surface dir-ltr">۰۲۱ - ۲۲۸۸۹۹۰۰</span>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-surface-container-lowest p-7 shadow-sm flex flex-col gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-surface-container text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[28px]">schedule</span></div>
+            <h3 class="font-headline-sm font-bold">ساعات کاری مجموعه</h3>
+            <div class="flex justify-between text-body-sm py-1.5 border-b border-outline-variant/15">
+              <span class="text-on-surface-variant">شنبه تا چهارشنبه</span>
+              <span class="font-bold">۱۰:۰۰ تا ۲۱:۳۰</span>
+            </div>
+            <div class="flex justify-between text-body-sm py-1.5 border-b border-outline-variant/15">
+              <span class="text-on-surface-variant">پنجشنبه‌ها</span>
+              <span class="font-bold">۱۰:۰۰ تا ۱۹:۰۰</span>
+            </div>
+            <div class="flex justify-between text-body-sm py-1.5">
+              <span class="text-on-surface-variant">جمعه‌ها و ایام تعطیل</span>
+              <span class="font-bold text-primary">پشتیبانی آنلاین تلگرام</span>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-inverse-surface text-inverse-on-surface p-7 shadow-sm flex items-center justify-between gap-4">
+            <div>
+              <span class="text-label-sm text-inverse-primary font-bold">شناسه رسمی تلگرام</span>
+              <div id="contact-telegram-handle" class="font-mono font-bold text-headline-sm text-white dir-ltr mt-1">@mahan_applestore</div>
+            </div>
+            <button type="button" data-telegram-order="consult" class="px-5 py-3 rounded-full bg-primary-container hover:bg-primary text-white font-label-md font-bold whitespace-nowrap transition-colors">
+              شروع گفتگو
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Telegram Direct Ordering Composer -->
+        <div class="lg:col-span-7">
+          <form id="contact-telegram-composer" class="rounded-3xl bg-surface-container-lowest p-7 sm:p-10 shadow-sm flex flex-col gap-5">
+            <div class="flex items-center gap-3 pb-4 border-b border-outline-variant/15">
+              <div class="w-11 h-11 rounded-2xl bg-primary-container text-white flex items-center justify-center"><span class="material-symbols-outlined">send</span></div>
+              <div>
+                <h2 class="font-headline-sm font-bold text-on-surface">فرم ثبت سفارش و مشاوره تلگرامی</h2>
+                <p class="text-body-sm text-on-surface-variant">مشخصات دستگاه درخواستی را انتخاب کنید تا پیش‌نویس دقیق آماده ارسال به تلگرام شود.</p>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-label-md font-bold text-on-surface mb-1.5">انتخاب محصول یا موضوع مشاوره</label>
+              <select id="contact-product-select" class="w-full rounded-xl bg-surface-container-low px-4 py-3 text-body-md focus:outline-none focus:ring-2 focus:ring-primary/30"></select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-label-md font-bold text-on-surface mb-1.5">نام و نام خانوادگی</label>
+                <input id="contact-name" type="text" placeholder="نام شما" class="w-full rounded-xl bg-surface-container-low px-4 py-3 text-body-md focus:outline-none focus:ring-2 focus:ring-primary/30" />
+              </div>
+              <div>
+                <label class="block text-label-md font-bold text-on-surface mb-1.5">شماره تماس / تلگرام</label>
+                <input id="contact-phone" type="tel" placeholder="۰۹۱۲۰۰۰۰۰۰۰" class="w-full rounded-xl bg-surface-container-low px-4 py-3 text-body-md dir-ltr text-right focus:outline-none focus:ring-2 focus:ring-primary/30" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-label-md font-bold text-on-surface mb-1.5">توضیحات، رنگ، ظرفیت یا آدرس تحویل</label>
+              <textarea id="contact-message" rows="3" placeholder="مثلاً: رنگ تیتانیوم طبیعی ۲۵۶ گیگ پارت ZAA، ارسال پیک به نیاوران" class="w-full rounded-xl bg-surface-container-low px-4 py-3 text-body-md focus:outline-none focus:ring-2 focus:ring-primary/30"></textarea>
+            </div>
+
+            <div class="rounded-2xl bg-surface-container-low p-4 border border-outline-variant/20">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-label-sm font-bold text-on-surface-variant">پیش‌نمایش خودکار پیام تلگرام:</span>
+                <button id="contact-copy-msg" type="button" class="text-label-sm font-bold text-primary hover:underline flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px]">content_copy</span>
+                  <span>کپی متن</span>
+                </button>
+              </div>
+              <pre id="contact-tg-preview" class="whitespace-pre-wrap font-body-sm text-on-surface leading-relaxed"></pre>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a id="contact-tg-send-link" href="https://t.me/mahan_applestore" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[220px] py-3.5 px-6 rounded-full bg-primary-container hover:bg-primary text-on-primary-container font-label-lg font-bold shadow-md flex items-center justify-center gap-2 transition-all">
+                <span class="material-symbols-outlined text-[20px]">send</span>
+                <span>ارسال مستقیم در تلگرام</span>
+              </a>
+              <button type="submit" class="py-3.5 px-6 rounded-full bg-surface-container-high hover:bg-surface-container text-on-surface font-label-md font-bold transition-colors">
+                ثبت درخواست تماس
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

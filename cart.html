@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سبد خرید | ماهان اپل استور</title>
+  <meta name="description" content="بررسی اقلام سبد خرید، اعمال کد تخفیف و انتخاب ارسال اکسپرس در ماهان اپل استور." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="cart" class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+  <div id="site-header"></div>
+
+  <main class="w-full pt-16 bg-surface">
+    <section class="max-w-7xl mx-auto px-6 lg:px-12 py-10">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div>
+          <h1 class="font-headline-lg text-headline-lg font-bold text-on-surface flex items-center gap-3">
+            <span>سبد خرید شما</span>
+            <span id="cart-page-count" class="px-3.5 py-1 rounded-full bg-primary-fixed text-primary font-label-md font-bold">۳ کالا</span>
+          </h1>
+          <p id="cart-free-shipping-text" class="text-body-md text-on-surface-variant mt-2"></p>
+        </div>
+        <a href="products.html" class="px-5 py-2.5 rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md font-bold flex items-center gap-1.5 transition-colors">
+          <span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+          <span>افزودن کالای بیشتر</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Items Column -->
+        <div class="lg:col-span-8 flex flex-col gap-4">
+          <div id="cart-items-list" class="flex flex-col gap-4"></div>
+
+          <div id="cart-empty-state" class="hidden rounded-3xl bg-surface-container-lowest p-12 text-center shadow-sm flex flex-col items-center gap-4">
+            <div class="w-20 h-20 rounded-full bg-surface-container-low flex items-center justify-center text-outline">
+              <span class="material-symbols-outlined text-[42px]">shopping_bag</span>
+            </div>
+            <h2 class="font-headline-sm font-bold text-on-surface">سبد خرید شما در حال حاضر خالی است</h2>
+            <p class="text-body-md text-on-surface-variant max-w-md">می‌توانید از کاتالوگ محصولات جدیدترین آیفون ۱۶ پرو مکس، مک‌بوک M3 و لوازم جانبی اورجینال را انتخاب کنید.</p>
+            <a href="products.html" class="px-7 py-3 rounded-full bg-primary-container hover:bg-primary text-white font-label-lg font-bold transition-colors">مشاهده فروشگاه</a>
+          </div>
+        </div>
+
+        <!-- Order Summary & Coupon Sidebar -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-5">
+          <div class="rounded-3xl bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-5">
+            <h2 class="font-headline-sm font-bold text-on-surface border-b border-outline-variant/15 pb-3">خلاصه مالی سفارش</h2>
+
+            <!-- Coupon Box -->
+            <form id="cart-coupon-form" class="flex flex-col gap-2">
+              <label class="text-label-md font-bold text-on-surface">کد تخفیف ماهان کلاب</label>
+              <div class="flex gap-2">
+                <input id="cart-coupon-input" type="text" placeholder="مثلاً MAHAN-VIP" class="flex-1 rounded-xl bg-surface-container-low px-3.5 py-2.5 text-body-md font-mono dir-ltr text-left focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-inverse-surface hover:bg-primary-container text-white font-label-md font-bold transition-colors whitespace-nowrap">اعمال کد</button>
+              </div>
+              <div id="cart-coupon-message" class="text-label-sm"></div>
+              <div id="cart-active-coupon-pill" class="hidden items-center justify-between px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 flex"></div>
+              <div class="flex flex-wrap items-center gap-1.5 pt-1 text-label-sm">
+                <span class="text-outline">کدهای فعال:</span>
+                <button type="button" data-sample-coupon="MAHAN-VIP" class="px-2 py-0.5 rounded-md bg-surface-container-low hover:bg-primary-fixed font-mono text-[11px] font-bold">MAHAN-VIP</button>
+                <button type="button" data-sample-coupon="APPLE16" class="px-2 py-0.5 rounded-md bg-surface-container-low hover:bg-primary-fixed font-mono text-[11px] font-bold">APPLE16</button>
+                <button type="button" data-sample-coupon="MAHAN-PRO" class="px-2 py-0.5 rounded-md bg-surface-container-low hover:bg-primary-fixed font-mono text-[11px] font-bold">MAHAN-PRO</button>
+              </div>
+            </form>
+
+            <!-- Summary Rows -->
+            <div class="flex flex-col gap-3 text-body-md pt-3 border-t border-outline-variant/15">
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">جمع قیمت کالاها</span>
+                <span id="cart-subtotal" class="font-bold tabular-nums">۰ تومان</span>
+              </div>
+              <div class="flex justify-between text-emerald-700">
+                <span>سود شما از تخفیف فروشگاه</span>
+                <span id="cart-savings" class="font-bold tabular-nums">۰ تومان</span>
+              </div>
+              <div class="flex justify-between text-emerald-700">
+                <span>کد تخفیف اعمال‌شده</span>
+                <span id="cart-coupon-discount" class="font-bold tabular-nums">۰ تومان</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">هزینه ارسال بیمه‌شده</span>
+                <span id="cart-shipping" class="font-bold text-primary">رایگان</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-outline-variant/15 flex items-center justify-between">
+              <span class="font-label-lg font-bold text-on-surface">مبلغ قابل پرداخت</span>
+              <div class="text-left">
+                <span id="cart-final-total" class="font-headline-md font-bold text-primary tabular-nums">۰</span>
+                <span class="text-label-sm text-outline mr-1">تومان</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5 pt-2">
+              <a id="cart-proceed-checkout" href="checkout.html" class="w-full py-3.5 px-6 rounded-full bg-primary-container hover:bg-primary text-on-primary-container font-label-lg font-bold shadow-md flex items-center justify-center gap-2 transition-all">
+                <span>ادامه و ثبت نهایی سفارش</span>
+                <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+              </a>
+              <button type="button" data-telegram-order="cart" class="w-full py-3 px-6 rounded-full bg-surface-container-low hover:bg-primary-fixed hover:text-primary text-on-surface font-label-md font-bold flex items-center justify-center gap-2 transition-colors">
+                <span class="material-symbols-outlined text-[18px] text-primary">send</span>
+                <span>ارسال این سبد برای کارشناس تلگرام</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
